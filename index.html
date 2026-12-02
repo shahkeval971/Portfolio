@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keval Shah — Frontend Developer Intern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7FB; --surface:#FFFFFF; --ink:#161A33; --muted:#555B7A; --line:#DDE0EE;
+  --blue:#2849F5; --blue-ink:#FFFFFF; --hl:#FFD84D; --code-bg:#161A33; --code-ink:#E8EAFB;
+  --c-tag:#8FA3FF; --c-attr:#FFD84D; --c-str:#7EE2B8; --c-dim:#7B82A8;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1226; --surface:#181C38; --ink:#EEF0FF; --muted:#A3A9CC; --line:#2A2F55;
+    --blue:#7C93FF; --blue-ink:#0F1226; --code-bg:#0A0C1C; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1226; --surface:#181C38; --ink:#EEF0FF; --muted:#A3A9CC; --line:#2A2F55;
+  --blue:#7C93FF; --blue-ink:#0F1226; --code-bg:#0A0C1C; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque","Figtree",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 20px "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo span{background:var(--hl);color:#161A33;padding:0 6px;border-radius:4px;margin-right:4px}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;font-weight:500;color:var(--muted);font-size:15px}
+nav a:hover{color:var(--blue)}
+
+.hero{padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800}
+.hero h1 mark{background:linear-gradient(transparent 62%,var(--hl) 62%);color:inherit;padding:0 2px}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:30em;margin:22px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--blue)}
+.btn.primary{background:var(--blue);color:var(--blue-ink)}
+.btn.ghost{color:var(--blue)}
+.btn:hover{transform:translateY(-2px)}
+.btn{transition:transform .15s}
+
+.code{background:var(--code-bg);color:var(--code-ink);border-radius:14px;overflow:hidden;box-shadow:8px 8px 0 var(--blue)}
+.code .bar{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1);align-items:center}
+.code .bar i{width:11px;height:11px;border-radius:50%;background:#3B4170}
+.code .bar span{margin-left:10px;font:400 13px "JetBrains Mono",monospace;color:var(--c-dim)}
+.code pre{margin:0;padding:18px 0;font:400 14px/1.85 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto}
+.code .ln{display:flex}
+.code .ln b{flex:0 0 44px;text-align:right;padding-right:16px;color:#4C5388;font-weight:400;user-select:none}
+.code .ln span{white-space:pre;padding-right:20px}
+.t{color:var(--c-tag)}.a{color:var(--c-attr)}.s{color:var(--c-str)}.d{color:var(--c-dim)}
+.ln{opacity:0;animation:type .4s ease forwards}
+@keyframes type{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.caret{display:inline-block;width:8px;height:16px;background:var(--hl);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+section{padding:72px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:12px}
+section .sub{color:var(--muted);max-width:36em;margin:0 0 40px}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.about p{margin:0 0 16px}
+.edu{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.edu h3{font-size:22px;margin-bottom:6px}
+.edu p{margin:0;color:var(--muted)}
+
+.projects{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column}
+.proj.main{border:2px solid var(--blue)}
+.proj h3{font-size:26px;margin-bottom:10px}
+.proj ul{margin:14px 0 20px;padding-left:20px;color:var(--muted)}
+.proj li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.tags span{font-size:14px;font-weight:500;background:var(--bg);border:1px solid var(--line);padding:3px 11px;border-radius:99px}
+.links{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
+.links .btn{padding:10px 18px;font-size:15px}
+
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.skills .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px}
+.skills h3{font-size:22px;margin-bottom:16px}
+.skill{margin-bottom:16px}
+.skill div{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
+.skill em{font-style:normal;color:var(--muted);font-weight:500}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 14px;border-radius:99px;border:1.5px dashed var(--muted);font-weight:500}
+.skills p{margin:0 0 16px;color:var(--muted)}
+
+.strengths{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0;margin:0;list-style:none}
+.strengths li{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--hl);border-radius:10px;padding:16px 18px;font-weight:500}
+
+.contact{background:var(--code-bg);color:var(--code-ink);border-radius:20px;padding:48px;margin:0 0 72px}
+.contact h2{font-size:clamp(30px,4.5vw,50px);max-width:14em}
+.contact p{color:#B9BEE0;max-width:32em;margin:14px 0 28px}
+.contact .btn.primary{background:var(--hl);border-color:var(--hl);color:#161A33}
+.contact .btn.ghost{color:#E8EAFB;border-color:#4C5388}
+footer{padding:0 0 40px;color:var(--muted);font-size:15px}
+
+@media (max-width:820px){
+  nav{gap:14px}nav a:nth-child(n+4){display:none}
+  .hero .wrap,.about,.projects,.skills{grid-template-columns:1fr}
+  .strengths{grid-template-columns:1fr}
+  .contact{padding:32px 24px}
+  .hero{padding-top:40px}
+}
+@media (prefers-reduced-motion:reduce){.ln{animation:none;opacity:1}.caret{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top"><span>KS</span>Keval Shah</a>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Hi, I’m Keval. I turn designs into <mark>responsive web pages.</mark></h1>
+    <p class="lead">Second-year BCA student in Surat, building with HTML and CSS and looking for a frontend developer internship where I can learn on real projects.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">See my work</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="code" aria-label="A short introduction written as HTML code">
+    <div class="bar"><i></i><i></i><i></i><span>keval.html</span></div>
+    <pre><code><span class="ln" style="animation-delay:.3s"><b>1</b><span><span class="t">&lt;developer</span> <span class="a">name</span>=<span class="s">"Keval Shah"</span><span class="t">&gt;</span></span></span>
+<span class="ln" style="animation-delay:.7s"><b>2</b><span>  <span class="t">&lt;role&gt;</span>Frontend intern<span class="t">&lt;/role&gt;</span></span></span>
+<span class="ln" style="animation-delay:1.1s"><b>3</b><span>  <span class="t">&lt;studying&gt;</span>BCA, Year 2<span class="t">&lt;/studying&gt;</span></span></span>
+<span class="ln" style="animation-delay:1.5s"><b>4</b><span>  <span class="t">&lt;builds&gt;</span>HTML + CSS<span class="t">&lt;/builds&gt;</span></span></span>
+<span class="ln" style="animation-delay:1.9s"><b>5</b><span>  <span class="t">&lt;shipped</span> <span class="a">on</span>=<span class="s">"Vercel"</span> <span class="t">/&gt;</span></span></span>
+<span class="ln" style="animation-delay:2.3s"><b>6</b><span>  <span class="t">&lt;location&gt;</span>Surat, India<span class="t">&lt;/location&gt;</span></span></span>
+<span class="ln" style="animation-delay:2.7s"><b>7</b><span>  <span class="d">&lt;!-- open to work --&gt;</span></span></span>
+<span class="ln" style="animation-delay:3.1s"><b>8</b><span><span class="t">&lt;/developer&gt;</span><span class="caret"></span></span></span></code></pre>
+  </div>
+</div></div>
+
+<section id="about"><div class="wrap">
+  <h2>About me</h2>
+  <p class="sub">A beginner who ships and keeps improving.</p>
+  <div class="about">
+    <div>
+      <p>I’m a hardworking second-year BCA student who enjoys the moment a plain page becomes something people can open, click and use on their phone.</p>
+      <p>I’m learning web development step by step, and I want to grow faster by working with a team on real projects, taking feedback and fixing what I get wrong.</p>
+    </div>
+    <div class="edu">
+      <h3>Bachelor of Computer Applications</h3>
+      <p>Udhna Citizen College, affiliated with VNSGU</p>
+      <p>Currently in second year</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="sub">Live pages you can open right now, with the code on GitHub.</p>
+  <div class="projects">
+    <article class="proj main">
+      <h3>UltraEdit Clone</h3>
+      <div class="tags"><span>HTML</span><span>CSS</span><span>Responsive</span><span>Vercel</span></div>
+      <ul>
+        <li>Rebuilt an UltraEdit-inspired landing page as a responsive web page.</li>
+        <li>Made the navigation, buttons and grid layouts, then added media queries for mobile and tablet screens.</li>
+        <li>Deployed it on Vercel and published the source code on GitHub.</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="https://ultraedit-clone-five.vercel.app" target="_blank" rel="noopener">Open live demo</a>
+        <a class="btn ghost" href="https://github.com/shahkeval971/Ultraedit-clone" target="_blank" rel="noopener">View source</a>
+      </div>
+    </article>
+    <article class="proj">
+      <h3>HTML &amp; CSS practice pages</h3>
+      <div class="tags"><span>HTML</span><span>CSS</span></div>
+      <ul>
+        <li>Built small pages to practise navigation bars, buttons, layouts and styling.</li>
+        <li>Each page is a step toward cleaner, more reusable CSS.</li>
+      </ul>
+      <div class="links">
+        <a class="btn ghost" href="https://github.com/shahkeval971" target="_blank" rel="noopener">Browse GitHub</a>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="sub">An honest picture of where I am today and where I’m heading.</p>
+  <div class="skills">
+    <div class="box">
+      <h3>What I use today</h3>
+      <div class="skill"><div>HTML <em>Growing</em></div><div class="meter"><i style="width:70%"></i></div></div>
+      <div class="skill"><div>CSS <em>Growing</em></div><div class="meter"><i style="width:70%"></i></div></div>
+      <div class="chips" style="margin-top:20px"><span>Grid layouts</span><span>Media queries</span><span>Navigation bars</span><span>GitHub</span><span>Vercel</span></div>
+    </div>
+    <div class="box">
+      <h3>How I work</h3>
+      <p>Quick learner with a problem-solving mindset. Comfortable working on my own, and open to feedback and improvement.</p>
+      <div class="chips"><span>JavaScript</span><span>Flexbox deep-dive</span><span>React</span></div>
+      <p style="margin:16px 0 0">Dashed tags are what I want to learn next.</p>
+    </div>
+  </div>
+  <ul class="strengths" style="margin-top:24px">
+    <li>Quick learner</li><li>Eager to learn new technologies</li><li>Problem-solving mindset</li>
+    <li>Creative, with a focus on web development</li><li>Works well independently</li><li>Open to feedback</li>
+  </ul>
+</div></section>
+
+<div class="wrap" id="contact">
+  <div class="contact">
+    <h2>Looking for a frontend intern? Let’s talk.</h2>
+    <p>I’m available for a web development internship and happy to start with a small task so you can see how I work.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:shahkeval971@gmail.com">shahkeval971@gmail.com</a>
+      <a class="btn ghost" href="tel:+918200722968">+91 82007 22968</a>
+      <a class="btn ghost" href="https://github.com/shahkeval971" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</div>
+</main>
+<footer><div class="wrap">© 2026 Keval Shah · Surat, Gujarat, India</div></footer>
+</body>
+</html>
